@@ -1492,7 +1492,7 @@ function Footer() {
           style={{ borderTop: "1px solid rgba(0,0,0,0.05)" }}
         >
           <p className="text-slate-400 text-xs" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-            © 2024 LF SYSTEMES SARL — TOUS DROITS RÉSERVÉS
+            © 2026 DiGIVERSE-BENIN — TOUS DROITS RÉSERVÉS
           </p>
           <p className="text-slate-400 text-xs" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
             FIDJIROSSE · COTONOU · BÉNIN
