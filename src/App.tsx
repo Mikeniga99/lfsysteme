@@ -46,12 +46,12 @@ const CLIENTS = [
 ]
 
 const PORTFOLIO = [
-  { src: "https://images.unsplash.com/photo-1690944851207-3f288c8fcd0b?w=700&h=500&fit=crop&auto=format", label: "Façade vitrée R+8 CNSS Akpakpa" },
-  { src: "https://images.unsplash.com/photo-1523477593243-78bbf626fd3b?w=700&h=500&fit=crop&auto=format", label: "Mur rideau tertiaire Cotonou" },
-  { src: "https://images.unsplash.com/photo-1479293581560-aee98bb24f7f?w=700&h=500&fit=crop&auto=format", label: "Siège Bolloré TB R+6" },
-  { src: "https://images.unsplash.com/photo-1479292889369-1a48f234247e?w=700&h=500&fit=crop&auto=format", label: "Cloisons bureaux BGFI Bank" },
-  { src: "https://images.unsplash.com/photo-1532888277436-2286814f0ee1?w=700&h=500&fit=crop&auto=format", label: "Fenêtres aluminium résidentiel" },
-  { src: "https://images.unsplash.com/photo-1556621266-45150d1e9f4b?w=700&h=500&fit=crop&auto=format", label: "Bardage façade SOGEA SATOM" },
+  { src: "https://images.unsplash.com/photo-1690944851207-3f288c8fcd0b?w=700&h=500&fit=crop&auto=format", label: "Façade vitrée R+8 CNSS Akpakpa", desc: "Installation de murs rideaux haute performance pour ce projet d'envergure." },
+  { src: "https://images.unsplash.com/photo-1523477593243-78bbf626fd3b?w=700&h=500&fit=crop&auto=format", label: "Mur rideau tertiaire Cotonou", desc: "Expertise technique en façades vitrées pour bâtiments de bureaux modernes." },
+  { src: "https://images.unsplash.com/photo-1479293581560-aee98bb24f7f?w=700&h=500&fit=crop&auto=format", label: "Siège Bolloré TB R+6", desc: "Menuiserie aluminium et cloisons intérieures pour un environnement premium." },
+  { src: "https://images.unsplash.com/photo-1479292889369-1a48f234247e?w=700&h=500&fit=crop&auto=format", label: "Cloisons bureaux BGFI Bank", desc: "Aménagement d'espaces bancaires avec cloisons amovibles et vitrées." },
+  { src: "https://images.unsplash.com/photo-1532888277436-2286814f0ee1?w=700&h=500&fit=crop&auto=format", label: "Fenêtres aluminium résidentiel", desc: "Solutions sur mesure pour le confort et l'esthétique des villas de luxe." },
+  { src: "https://images.unsplash.com/photo-1556621266-45150d1e9f4b?w=700&h=500&fit=crop&auto=format", label: "Bardage façade SOGEA SATOM", desc: "Protection et design extérieur avec nos systèmes de bardage en panneaux composites." },
 ]
 
 // ── Hooks ─────────────────────────────────────────────────────────────────────
@@ -217,49 +217,49 @@ function Navbar({ scrollY }: { scrollY: number }) {
     <nav
       className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500"
       style={{
-        background: scrolled ? "rgba(255,255,255,0.96)" : "transparent",
+        background: scrolled ? "rgba(255,255,255,0.98)" : "transparent",
         backdropFilter: scrolled ? "blur(16px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(37,99,255,0.1)" : "none",
-        padding: scrolled ? "10px 0" : "22px 0",
+        borderBottom: scrolled ? "1px solid rgba(37,99,255,0.15)" : "none",
+        padding: scrolled ? "12px 0" : "28px 0",
       }}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <button
           onClick={() => go("hero")}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-4 group"
         >
           <div
-            className="w-8 h-8 rounded-sm flex items-center justify-center text-white text-xs font-black transition-all group-hover:scale-110"
+            className="w-10 h-10 rounded-md flex items-center justify-center text-white text-sm font-black transition-all group-hover:scale-110"
             style={{
-              background: "linear-gradient(135deg, #2563ff, #38beff)",
-              boxShadow: "0 0 20px rgba(37,99,255,0.5)",
+              background: "linear-gradient(135deg, #1e40af, #2563ff, #38beff)",
+              boxShadow: "0 0 20px rgba(37,99,255,0.4)",
               fontFamily: "'Barlow Condensed', sans-serif",
             }}
           >
             LF
           </div>
           <span
-            className="text-slate-900 font-black tracking-widest hidden sm:block"
-            style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.18em", fontSize: "1.1rem" }}
+            className="text-slate-950 font-black tracking-widest hidden sm:block"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.18em", fontSize: "1.3rem" }}
           >
             LF SYSTEMES
           </span>
         </button>
 
         {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-7">
+        <ul className="hidden lg:flex items-center gap-8">
           {links.map((l) => (
             <li key={l.id}>
               <button
                 onClick={() => go(l.id)}
-                className="text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors relative group"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.12em" }}
+                className="text-[0.95rem] font-bold text-slate-800 hover:text-blue-700 transition-colors relative group"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em" }}
               >
                 {l.label.toUpperCase()}
                 <span
-                  className="absolute -bottom-1 left-0 w-0 h-px group-hover:w-full transition-all duration-300"
-                  style={{ background: "linear-gradient(90deg, #2563ff, #38beff)" }}
+                  className="absolute -bottom-1 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300"
+                  style={{ background: "#1d4ed8" }}
                 />
               </button>
             </li>
@@ -267,12 +267,12 @@ function Navbar({ scrollY }: { scrollY: number }) {
           <li>
             <button
               onClick={() => go("contact")}
-              className="px-5 py-2 text-xs font-bold text-white rounded-lg transition-all hover:scale-105 hover:shadow-lg"
+              className="px-7 py-2.5 text-sm font-black text-white rounded-lg transition-all hover:scale-105 hover:shadow-xl"
               style={{
-                background: "linear-gradient(135deg, #2563ff, #38beff)",
+                background: "linear-gradient(135deg, #1e40af, #2563ff, #38beff)",
                 fontFamily: "'Barlow Condensed', sans-serif",
                 letterSpacing: "0.1em",
-                boxShadow: "0 0 20px rgba(37,99,255,0.3)",
+                boxShadow: "0 10px 25px -5px rgba(37,99,255,0.4)",
               }}
             >
               DEVIS GRATUIT
@@ -342,7 +342,7 @@ function Hero({ scrollY }: { scrollY: number }) {
       />
 
       {/* Layered overlays */}
-      <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.6) 100%)" }} />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0.8) 100%)" }} />
 
       {/* Animated grid */}
       <div
@@ -392,12 +392,11 @@ function Hero({ scrollY }: { scrollY: number }) {
 
         {/* Title with 3D shadow */}
         <h1
-          className="text-slate-900 font-black mb-6 leading-none"
+          className="text-slate-950 font-black mb-6 leading-none"
           style={{
             fontFamily: "'Barlow Condensed', sans-serif",
             fontSize: "clamp(3.8rem, 11vw, 9rem)",
             letterSpacing: "-0.02em",
-            textShadow: "0 10px 40px rgba(255,255,255,0.9), 0 4px 10px rgba(0,0,0,0.1)",
           }}
         >
           L'ALUMINIUM
@@ -408,19 +407,17 @@ function Hero({ scrollY }: { scrollY: number }) {
         </h1>
 
         <p
-          className="text-slate-900 text-xl mb-3 max-w-2xl mx-auto leading-relaxed font-bold"
+          className="text-slate-800 text-xl mb-3 max-w-2xl mx-auto leading-relaxed font-semibold"
           style={{
             fontFamily: "'Inter', sans-serif",
-            textShadow: "0 0 20px rgba(255,255,255,1), 0 0 10px rgba(255,255,255,1), 0 2px 4px rgba(0,0,0,0.1)"
           }}
         >
-          Plus de <strong className="text-blue-800 font-black">20 ans d'expertise</strong> en aluminium, verre et solutions techniques intégrées au service des chantiers d'Afrique de l'Ouest.
+          Plus de <strong className="text-blue-600 font-black">20 ans d'expertise</strong> en aluminium, verre et solutions techniques intégrées au service des chantiers d'Afrique de l'Ouest.
         </p>
         <p
-          className="text-slate-900 text-xs mb-14 tracking-[0.22em] font-black"
+          className="text-slate-600 text-xs mb-14 tracking-[0.22em] font-bold"
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-            textShadow: "0 0 15px rgba(255,255,255,1), 0 0 5px rgba(255,255,255,1)"
           }}
         >
           MENUISERIE · MURS RIDEAUX · ISOLATION · CLOISONS · BARDAGE
@@ -471,7 +468,7 @@ function Stats() {
   return (
     <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)" }}>
       <div
-        className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-4 gap-6"
+        className="max-w-7xl mx-auto px-6 py-8 md:py-16 grid grid-cols-2 md:grid-cols-4 gap-6"
         style={{ borderTop: "1px solid rgba(37,99,255,0.1)", borderBottom: "1px solid rgba(37,99,255,0.1)" }}
       >
         {items.map((s, i) => (
@@ -501,7 +498,7 @@ function Stats() {
 // ── About ─────────────────────────────────────────────────────────────────────
 function About() {
   return (
-    <section id="about" className="py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
+    <section id="about" className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "radial-gradient(ellipse at 80% 50%, rgba(37,99,255,0.05) 0%, transparent 60%)" }}
@@ -616,7 +613,7 @@ function About() {
 // ── Products ──────────────────────────────────────────────────────────────────
 function Products() {
   return (
-    <section id="products" className="py-16 relative overflow-hidden" style={{ background: "#f8fafc" }}>
+    <section id="products" className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#f8fafc" }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "radial-gradient(ellipse at 20% 30%, rgba(37,99,255,0.06) 0%, transparent 55%)" }}
@@ -722,7 +719,7 @@ function Services() {
     },
   ]
   return (
-    <section id="services" className="py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
+    <section id="services" className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
       <div className="max-w-7xl mx-auto px-6">
         <Reveal>
           <div className="text-center mb-16">
@@ -801,7 +798,7 @@ function Promises() {
     { val: "95%", title: "Recyclable", desc: "Esthétique durable renforcée par anodisation ou thermolaquage. Recyclable à 95% pour un impact environnemental réduit." },
   ]
   return (
-    <section className="py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
+    <section className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "radial-gradient(ellipse at 70% 70%, rgba(56,190,255,0.05) 0%, transparent 55%)" }}
@@ -883,7 +880,7 @@ function Realizations() {
   const filtered = yearFilter ? REFERENCES.filter((r) => r.year === yearFilter) : REFERENCES
 
   return (
-    <section id="realizations" className="py-16 relative overflow-hidden" style={{ background: "#f8fafc" }}>
+    <section id="realizations" className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#f8fafc" }}>
       <div className="max-w-7xl mx-auto px-6">
         <Reveal>
           <div className="text-center mb-16">
@@ -904,31 +901,31 @@ function Realizations() {
         </Reveal>
 
         {/* Portfolio grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
           {PORTFOLIO.map((img, i) => (
             <Reveal key={img.label} delay={i * 50}>
-              <div
-                className="group relative overflow-hidden rounded-xl cursor-default"
-                style={{ height: 230, border: "1px solid rgba(37,99,255,0.1)" }}
-              >
-                <img
-                  src={img.src}
-                  alt={img.label}
-                  className="w-full h-full object-cover transition-all duration-700"
-                  style={{ background: "#f8fafc", transitionTimingFunction: "cubic-bezier(0.23,1,0.32,1)" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                />
+              <div className="group cursor-default">
                 <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: "linear-gradient(0deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.3) 60%, transparent 100%)" }}
-                />
-                <div
-                  className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-350"
-                  style={{ transitionTimingFunction: "cubic-bezier(0.23,1,0.32,1)" }}
+                  className="relative overflow-hidden rounded-xl mb-4"
+                  style={{ height: 260, border: "1px solid rgba(37,99,255,0.1)" }}
                 >
-                  <p className="text-slate-900 text-sm font-bold" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>
-                    {img.label}
+                  <img
+                    src={img.src}
+                    alt={img.label}
+                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                    style={{ background: "#f8fafc", transitionTimingFunction: "cubic-bezier(0.23,1,0.32,1)" }}
+                  />
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "rgba(37,99,255,0.05)" }}
+                  />
+                </div>
+                <div className="px-2">
+                  <h3 className="text-slate-900 text-lg font-black mb-1 group-hover:text-blue-700 transition-colors" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.02em" }}>
+                    {img.label.toUpperCase()}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+                    {img.desc}
                   </p>
                 </div>
               </div>
@@ -1060,7 +1057,7 @@ function Realizations() {
 // ── Partners ──────────────────────────────────────────────────────────────────
 function Partners() {
   return (
-    <section className="py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
+    <section className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#ffffff" }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "radial-gradient(ellipse at 50% 100%, rgba(37,99,255,0.05) 0%, transparent 60%)" }}
@@ -1175,7 +1172,7 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="py-16 relative overflow-hidden" style={{ background: "#f8fafc" }}>
+    <section id="contact" className="py-8 md:py-16 relative overflow-hidden" style={{ background: "#f8fafc" }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "radial-gradient(ellipse at 50% 40%, rgba(37,99,255,0.05) 0%, transparent 65%)" }}
